@@ -58,13 +58,13 @@ The Console also uses the two cookies in Section 3. In addition:
 | `ar_session` | AgentRuntime | Keeps you signed in | Cookie on .agentruntime.io, secure and not readable by scripts | 8 hours, or until you sign out | No |
 | `ar_oauth_state` | AgentRuntime | Protects the sign-in redirect | Cookie on .agentruntime.io | 5 minutes | No |
 | Sign-in service cookies | AgentRuntime | Single sign-on session for the Console | Cookies on auth.agentruntime.io | Until you sign out, or as set by the sign-in service | No |
-| Session storage beginning with `ar.`, `ar_`, `autopilot.` or `operate.`, and `oauth2_pending_*`, `google_oauth_pending`, `composio_link_pending`, `console_invite_token`, `stripe_payment_method_return_to`, `pending_mcp_workflow_step`, `workflow_import_draft`, `workflow-studio-run-inspect-setup:*` | AgentRuntime | Your signed-in account and workspace, and steps in progress such as connecting a tool, accepting an invitation, adding a payment method or importing a workflow | Session storage | Until you close the tab or finish the step | No |
+| Session storage beginning with `ar.`, `ar_`, `autopilot.`, `copilot.` or `operate.`, and `oauth2_pending_*`, `google_oauth_pending`, `composio_link_pending`, `console_invite_token`, `stripe_payment_method_return_to`, `pending_mcp_workflow_step`, `workflow_import_draft`, `workflow-studio-run-inspect-setup:*` | AgentRuntime | Your signed-in account and workspace, and steps in progress such as connecting a tool, accepting an invitation, adding a payment method or importing a workflow | Session storage | Until you close the tab or finish the step | No |
 
 ### 4.2 Preferences
 
 | Name | Provider | Purpose | Type | Duration | Consent required |
 | --- | --- | --- | --- | --- | --- |
-| Local storage beginning with `agentruntime-`, `ar.`, `autopilot.`, `operate.`, `tenant-data-` or `react-resizable-panels:` | AgentRuntime | Remembers settings you choose, such as theme, layout, panel sizes, table columns and tips or tours you have dismissed, and keeps runs you start while offline until they can be sent | Local storage | Until you clear it; some are removed when you sign out | No |
+| Local storage beginning with `agentruntime-`, `ar.`, `autopilot.`, `copilot.`, `operate.`, `tenant-data-` or `react-resizable-panels:` | AgentRuntime | Remembers settings you choose, such as theme, layout, panel sizes, table columns and tips or tours you have dismissed, and keeps runs you start while offline until they can be sent | Local storage | Until you clear it; some are removed when you sign out | No |
 
 ### 4.3 Analytics and session recordings
 
