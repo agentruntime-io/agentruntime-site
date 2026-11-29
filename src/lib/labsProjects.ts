@@ -6,8 +6,8 @@ import { track } from "@/lib/analytics";
  * pages and claims.
  *
  * DiskScout is a GitHub release. Browser Agent and Desktop Agent are npm packages. Browser Agent's
- * GitHub repository is public (sourceUrl). Desktop Agent's repository is still private, so it
- * links to npm and never to GitHub (a private repo link is a 404 for everyone else).
+ * GitHub repository is public (sourceUrl), and so is Desktop Agent's. A repository that is private
+ * must not get a sourceUrl: the link would be a 404 for everyone else.
  */
 type LabsProject = {
   slug: string;
@@ -59,6 +59,7 @@ export const desktopAgent = {
     "Real mouse, keyboard, clipboard and window control for Windows, for AI agents and for you: an MCP server for Cursor and Claude Desktop plus a shell command line.",
   platform: "Windows",
   license: "Apache-2.0",
+  sourceUrl: "https://github.com/agentruntime-io/desktop-agent",
   npmPackage: "@agentruntime-labs/desktop-agent",
   npmUrl: "https://www.npmjs.com/package/@agentruntime-labs/desktop-agent",
   installCommand: "npx @agentruntime-labs/desktop-agent install",
