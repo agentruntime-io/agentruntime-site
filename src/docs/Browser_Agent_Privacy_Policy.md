@@ -1,7 +1,7 @@
 # AGENTRUNTIME BROWSER AGENT PRIVACY POLICY
 
 **Effective Date:** November 21, 2026
-**Last Updated:** November 21, 2026
+**Last Updated:** November 30, 2026
 
 This Privacy Policy ("**Policy**") applies to the **AgentRuntime Browser Agent** Chrome extension (version 0.9.x, short name "AR Browser") and to the **`@agentruntime-labs/browser-agent`** helper program that it works with (version 0.2.x, command `browser-agent`). Together we call them "**Browser Agent**". Browser Agent is published by **{{company.name}}** ("**AgentRuntime**," "**we**," "**us**," or "**our**").
 
@@ -55,7 +55,7 @@ Form fields: the extension lists a field by its label, placeholder, name, and ty
 
 ## 4. WHAT THE EXTENSION STORES
 
-In Chrome's local extension storage **on your device** (not Chrome Sync, so it is not copied to your other devices): the helper's port and the ports that worked before; a session token, if you typed one into the popup; a random id and a name for this Chrome profile; your tab mode and pinned tabs; whether DevTools features and page script evaluation are allowed, and until when; and a few connection flags. In Chrome's session storage, which Chrome clears when the browser closes: whether you pressed Disconnect, and any confirmation prompt that is open.
+In Chrome's local extension storage **on your device** (not Chrome Sync, so it is not copied to your other devices): the helper's port and the ports that worked before; the helper's pairing token, which you paste into the popup once (section 5); a random id and a name for this Chrome profile; your tab mode and pinned tabs; whether DevTools features and page script evaluation are allowed, and until when; and a few connection flags. In Chrome's session storage, which Chrome clears when the browser closes: whether you pressed Disconnect, and any confirmation prompt that is open.
 
 Nothing in that list is a page's content, and none of it leaves your computer.
 
@@ -67,7 +67,8 @@ The helper (`@agentruntime-labs/browser-agent`) is a program that runs on your c
 
 By default the helper **keeps files on your computer**, in a folder called `.ar_browser` in your home folder (on Windows, `%USERPROFILE%\.ar_browser`):
 
-- **A session log** (on by default): one line per agent action, with the tool name, its arguments (which include any text the agent was asked to type), the tab address, whether it worked, up to the first 1,200 characters of the result (which can include page text), and any screenshot the agent took. Set `BROWSER_AUTOMATION_SESSION_LOG=0` to turn it off.
+- **A session log** (on by default): one line per agent action, with the tool name, its arguments (which include any text the agent was asked to type), the tab address, whether it worked, up to the first 1,200 characters of the result (which can include page text), and any screenshot the agent took. Set `BROWSER_AGENT_SESSION_LOG=0` to turn it off.
+- **A pairing token** (a file called `bridge-token`): one random secret for your computer, created the first time the helper starts. The extension sends it when it connects, so that other programs and web pages cannot pose as the extension. `browser-agent token` shows it; you paste it into the popup once.
 - **Session state**, so an agent can resume a session, and a small file with the command line's local port and a random access token.
 - **Files you ask for**: recordings and before-and-after click screenshots if an agent or you use those features, and, in managed-browser mode only, files that browser downloads. Downloads made in your own Chrome stay in Chrome's download folder, as usual.
 
@@ -126,7 +127,7 @@ We do not sell your data, and we do not use or share it for purposes unrelated t
 | --- | --- | --- |
 | The extension's settings (section 4) | Until you remove the extension | Remove the extension in `chrome://extensions`, or clear them by pressing **Disconnect** and turning off the optional features in the popup |
 | The recent request list and console messages (section 3) | In memory only; lost when the extension restarts, the browser closes, or the page reloads | Nothing to do |
-| The helper's log, state, recordings, and downloads (section 5) | Until you delete them; the helper does not delete them | Delete the `.ar_browser` folder, and set `BROWSER_AUTOMATION_SESSION_LOG=0` to stop the log |
+| The helper's log, state, recordings, and downloads (section 5) | Until you delete them; the helper does not delete them | Delete the `.ar_browser` folder, and set `BROWSER_AGENT_SESSION_LOG=0` to stop the log |
 | Everything else the extension read | Not kept by Browser Agent beyond the above | Not applicable |
 
 **Stop access at once:** press **Disconnect** in the extension popup. Agents then cannot reach your browser.
@@ -137,7 +138,7 @@ Because we do not receive or hold this information, we cannot look it up, export
 
 ## 10. SECURITY
 
-The extension and the helper talk only over the loopback address `127.0.0.1`, so the traffic does not cross a network. The extension exposes no interface that a web page can call. It declares no scripts that run on pages by themselves, and it loads no code from the internet. The helper runs with your permissions, so other programs running on your computer as you may be able to read the files in section 5. Protect that folder as you would your own documents.
+The extension and the helper talk only over the loopback address `127.0.0.1`, so the traffic does not cross a network. The extension exposes no interface that a web page can call, and the helper refuses connections from web pages: it accepts only the extension, or a program on your computer that sends no web origin, and it requires the pairing token. It declares no scripts that run on pages by themselves, and it loads no code from the internet. The helper runs with your permissions, so other programs running on your computer as you may be able to read the files in section 5. Protect that folder as you would your own documents.
 
 ---
 

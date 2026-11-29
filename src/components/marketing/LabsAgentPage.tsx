@@ -29,7 +29,8 @@ type LabsAgentPageProps = {
 
 /**
  * Page for a Labs tool that ships as an npm package. Links go to npm and to the site's own
- * privacy policy, never to a GitHub repository (those two are private and would 404).
+ * privacy policy, and to GitHub only when the agent has a (public) sourceUrl; a private
+ * repository would 404.
  */
 export function LabsAgentPage({
   agent,
@@ -51,6 +52,13 @@ export function LabsAgentPage({
     href: agent.npmUrl,
     onClick: () => trackLabsLink(agent.slug, "npm"),
   };
+  const source = agent.sourceUrl
+    ? {
+        label: "View source on GitHub ↗",
+        href: agent.sourceUrl,
+        onClick: () => trackLabsLink(agent.slug, "source"),
+      }
+    : null;
   const privacyLink = {
     label: "Privacy policy →",
     to: `/legal/${agent.privacySlug}`,
@@ -145,6 +153,7 @@ export function LabsAgentPage({
           <div className="marketing-hero-actions marketing-labs-actions">
             <ActionLink {...npm} variant="primary" />
             <ActionLink {...privacyLink} variant="secondary" />
+            {source && <ActionLink {...source} variant="secondary" />}
           </div>
 
           <p className="marketing-labs-fineprint">{fineprint}</p>
