@@ -5,9 +5,9 @@ import { track } from "@/lib/analytics";
  * AgentRuntime platform and each has its own license, so keep their copy apart from product
  * pages and claims.
  *
- * DiskScout is a GitHub release. Browser Agent and Desktop Agent are npm packages: their
- * GitHub repositories are private, so they link to npm and never to GitHub (a private repo
- * link is a 404 for everyone else).
+ * DiskScout is a GitHub release. Browser Agent and Desktop Agent are npm packages. Browser Agent's
+ * GitHub repository is public (sourceUrl), and so is Desktop Agent's. A repository that is private
+ * must not get a sourceUrl: the link would be a 404 for everyone else.
  */
 type LabsProject = {
   slug: string;
@@ -45,6 +45,7 @@ export const browserAgent = {
     "A Chrome extension and helper that let the AI agents you run on your own computer work in your real browser tabs, over a local connection only.",
   platform: "Chrome",
   license: "Apache-2.0",
+  sourceUrl: "https://github.com/agentruntime-io/browser-agent",
   npmPackage: "@agentruntime-labs/browser-agent",
   npmUrl: "https://www.npmjs.com/package/@agentruntime-labs/browser-agent",
   installCommand: "npx @agentruntime-labs/browser-agent install",
@@ -58,6 +59,7 @@ export const desktopAgent = {
     "Real mouse, keyboard, clipboard and window control for Windows, for AI agents and for you: an MCP server for Cursor and Claude Desktop plus a shell command line.",
   platform: "Windows",
   license: "Apache-2.0",
+  sourceUrl: "https://github.com/agentruntime-io/desktop-agent",
   npmPackage: "@agentruntime-labs/desktop-agent",
   npmUrl: "https://www.npmjs.com/package/@agentruntime-labs/desktop-agent",
   installCommand: "npx @agentruntime-labs/desktop-agent install",
