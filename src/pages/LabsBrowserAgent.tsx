@@ -81,11 +81,10 @@ const firefoxSteps = [
     access off for this kind of extension, and without it nothing works.
   </>,
   <>
-    Run <code>browser-agent token</code>, click the extension icon, open
-    Advanced, paste the pairing token, and press Connect. The helper is the
-    same as for Chrome: run{" "}
+    The helper is the same as for Chrome: run{" "}
     <code>npx @agentruntime-labs/browser-agent install</code>, then restart
-    your AI app.
+    your AI app. The extension connects by itself: click its icon and the
+    popup shows Connected. There is nothing to pair.
   </>,
 ];
 
@@ -147,10 +146,19 @@ export default function LabsBrowserAgent() {
           Developer mode, choose Load unpacked, and select that folder.
         </>,
         <>
-          Run <code>browser-agent token</code>, click the extension icon, open
-          Advanced, paste the pairing token, and press Connect. You do this
-          once; the popup then shows Connected. Then ask your AI app to take a screenshot of your current tab. Prefer
-          Firefox? There is an experimental build: see below.
+          Click the extension icon: the popup shows Connected. It connects by
+          itself, so there is nothing to pair. Then ask your AI app to take a
+          screenshot of your current tab. Prefer Firefox? There is an
+          experimental build: see below.
+        </>,
+        <>
+          Optional, stricter mode: to make the helper also ask the extension
+          for a secret, install with{" "}
+          <code>npx @agentruntime-labs/browser-agent install --require-token</code>
+          , run <code>npx @agentruntime-labs/browser-agent token</code>, and
+          paste the result once under Advanced, Pairing token, then press
+          Connect. Web pages are refused either way; this also keeps out other
+          browser extensions and other users&rsquo; programs on the computer.
         </>,
       ]}
       extraSection={firefoxSection}
