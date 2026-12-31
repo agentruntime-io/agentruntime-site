@@ -122,4 +122,4 @@ The goal is not maximum parallelism. The goal is correct behaviour at the right 
 
 ---
 
-AgentRuntime supports parallel step execution, nested runs with concurrency limits, configurable merge strategies, and rate-limit-aware retry logic. [See the workflow schema reference](/api-reference) or [join the waitlist](/waitlist).
+AgentRuntime supports parallel step execution, nested runs with concurrency limits, configurable merge strategies, and rate-limit-aware retry logic. [See the workflow schema reference](https://docs.agentruntime.io/reference) or [join the waitlist](/waitlist).

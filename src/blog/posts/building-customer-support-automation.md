@@ -112,4 +112,4 @@ The business case is straightforward: faster response times, lower cost per tick
 
 ---
 
-This workflow is deployable on AgentRuntime today. [See the API documentation](/api-reference) for the full workflow schema reference, or [join the waitlist](/waitlist) to get access.
+This workflow is deployable on AgentRuntime today. [See the API documentation](https://docs.agentruntime.io/reference) for the full workflow schema reference, or [join the waitlist](/waitlist) to get access.

@@ -140,7 +140,7 @@ const Features = () => {
               Dive into our comprehensive documentation and start building with AgentRuntime today.
             </p>
             <Button variant="hero" size="lg" className="gap-2" asChild>
-              <a href="/api-reference" target="_blank" rel="noopener noreferrer">
+              <a href="https://docs.agentruntime.io/reference" target="_blank" rel="noopener noreferrer">
                 <ExternalLink className="h-5 w-5" />
                 Explore the Full API
               </a>

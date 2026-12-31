@@ -41,7 +41,6 @@ const Legal = lazy(() => import("./pages/Legal"));
 const LegalPolicy = lazy(() => import("./pages/LegalPolicy"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
-const ApiReference = lazy(() => import("./pages/ApiReference"));
 const Labs = lazy(() => import("./pages/Labs"));
 const LabsDiskScout = lazy(() => import("./pages/LabsDiskScout"));
 const LabsBrowserAgent = lazy(() => import("./pages/LabsBrowserAgent"));
@@ -62,14 +61,7 @@ const App = () => (
           <ScrollManager />
           <SiteAnalytics />
           <Routes>
-            {/* Full-viewport route — no site nav or footer */}
-            <Route path="/api-reference" element={
-              <Suspense fallback={<div className="min-h-screen bg-background" aria-label="Loading page" />}>
-                <ApiReference />
-              </Suspense>
-            } />
-
-            {/* All other routes share the site nav + footer shell */}
+            {/* All routes share the site nav + footer shell */}
             <Route path="*" element={
               <>
                 <MarketingNavigation />
