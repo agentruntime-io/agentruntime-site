@@ -36,7 +36,6 @@ function destinationOf(url: URL) {
   if (url.protocol === "mailto:") return "email";
   if (url.origin === window.location.origin) {
     if (url.pathname.startsWith("/contact")) return "contact";
-    if (url.pathname.startsWith("/api-reference")) return "docs";
     return "internal";
   }
   if (url.hostname.startsWith("console.")) return "console";

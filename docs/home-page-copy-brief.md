@@ -118,7 +118,7 @@ Ten facts are already on record in the site's own code; the API spec items are c
 
 | Fact | Source |
 | --- | --- |
-| A workflow has four step types: a tool call on an MCP server, a model call, a human task, and a sandboxed Lua script for rules | API spec (`public/openapi.yaml`) |
+| A workflow has four step types: a tool call on an MCP server, a model call, a human task, and a sandboxed Lua script for rules | API spec (`openapi/agentruntime.yaml` in the docs repo) |
 | A run can be started, paused, resumed or cancelled; its states are pending, running, paused, completed, failed and cancelled | API spec |
 | At a human task the run pauses; a reviewer approves or rejects, and their notes go into the run's event log | API spec |
 | On rejection, a step can retry (`retry_count`) or hand off to a fallback step | API spec |

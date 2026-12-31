@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { CONSOLE_APP_URL, DOCS_APP_URL } from "@/config/site";
+import { API_REFERENCE_URL, CONSOLE_APP_URL, DOCS_APP_URL } from "@/config/site";
 import { featureFlags } from "@/config/featureFlags";
 import { analyticsEnabled, openCookieSettings } from "@/lib/analytics";
 
@@ -59,7 +59,9 @@ export function MarketingFooter() {
             <a href={DOCS_APP_URL} {...externalProps}>
               Documentation ↗
             </a>
-            <Link to="/api-reference">API reference</Link>
+            <a href={API_REFERENCE_URL} {...externalProps}>
+              API reference ↗
+            </a>
             <Link to="/labs/browser-agent">Browser Agent</Link>
             <Link to="/labs/desktop-agent">Desktop Agent</Link>
           </div>
