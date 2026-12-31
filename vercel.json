@@ -24,6 +24,16 @@
   ],
   "redirects": [
     {
+      "source": "/api-reference/:path*",
+      "destination": "https://docs.agentruntime.io/reference",
+      "permanent": false
+    },
+    {
+      "source": "/openapi.yaml",
+      "destination": "https://docs.agentruntime.io/openapi/agentruntime.yaml",
+      "permanent": false
+    },
+    {
       "source": "/join-community",
       "destination": "https://chat.whatsapp.com/LdRScQChl3hHJbAlLgm4Os",
       "permanent": false

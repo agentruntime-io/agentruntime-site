@@ -47,8 +47,8 @@ const problemAnswers = [
   },
 ];
 
-// Request shape from public/openapi.yaml (Complete a human task).
-const completeTaskRequest = `POST /api/v1/workflows/{id}/runs/{run_id}
+// Request shape from the API reference on docs.agentruntime.io (Complete a human task).
+const completeTaskRequest = `POST /v1/workflows/{id}/runs/{run_id}
      /tasks/{task_id}/complete
 
 {
